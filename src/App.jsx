@@ -1,35 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useMemo, useState } from 'react'
 import './App.css'
+import Banner from './Banner';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
+  const [variant, setVariant] = useState("info");
+
+  const title = variant === "info" ? "Info banner" : "Warning banner";
+
+  const style = useMemo (() => ({
+    background: variant === "info" ? "#f3f8ff" : "#fff6f2",
+    borderColor: variant === "info" ? "#cfe2ff" : "#ffd2bf",
+  }), [variant])
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
+    <div
+      style={{ fontFamily: "sans-serif", maxWidth: 520, margin: "20px auto" }}
+    >
+      <h3>Banner</h3>
+      <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+        <button onClick={() => setCount((c) => c + 1)}>
+          Unrelated counter: {count}
         </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+        <button
+          onClick={() => setVariant((v) => (v === "info" ? "warn" : "info"))}
+        >
+          Toggle variant
+        </button> 
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+      <Banner title={title} style={style} />
+    </div>
+  );
 }
 
 export default App
